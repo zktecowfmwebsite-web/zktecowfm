@@ -88,3 +88,8 @@ html body.zk-page main .zk-section.alt .zk-actions>.zk-btn.secondary,html body.z
 
 /* Keep the Contact Form action flat, without a drop shadow. */
 .zk-section.alt .zk-actions>.zk-btn.primary,.zk-section.alt .zk-actions>.zk-btn.primary:hover{box-shadow:none!important}
+
+/* Match Technical Support typography and keep this CTA's hover movement-only. */
+.zk-section.alt .zk-actions>.contact-path-button{color:#000!important;font-size:16px;font-weight:700;line-height:1.2;white-space:nowrap;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.zk-section.alt .zk-actions>.contact-path-button>span{color:currentColor}
+.zk-section.alt .zk-actions>.contact-path-button:hover{color:#000!important;filter:none!important;opacity:1!important;box-shadow:inset 0 1px 0 rgba(237,255,216,.4),0 14px 30px rgba(0,0,0,.18);transform:translateY(-3px)}
