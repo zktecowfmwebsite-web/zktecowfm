@@ -9,7 +9,7 @@
   "scripts": {
     "css:build": "tailwindcss -i ./src/styles/tailwind.css -o ./public/assets/tailwind.css --minify",
     "dev": "npm run css:build && astro dev",
-    "build": "node scripts/sync-public.mjs && npm run css:build && node scripts/verify-tailwind-links.mjs && astro check && astro build",
+    "build": "node scripts/sync-public.mjs && npm run css:build && node scripts/verify-tailwind-links.mjs && astro check && astro build && node scripts/check-csp-hashes.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

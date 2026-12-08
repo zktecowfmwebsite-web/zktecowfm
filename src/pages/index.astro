@@ -301,7 +301,6 @@ import '../styles/pages/index.css';
       if (!cardLink) return;
       card.tabIndex = 0;
       card.setAttribute('role', 'link');
-      card.setAttribute('aria-label', cardLink.textContent.trim());
       card.addEventListener('click', (event) => {
         if (event.target.closest('a, button')) return;
         window.location.href = cardLink.href;

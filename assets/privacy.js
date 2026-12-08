@@ -354,3 +354,44 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',standardizeFooter);else standardizeFooter();
 })();
 
+
+// Escape dismisses an open navigation dropdown without moving focus (WCAG 1.4.13).
+(function(){
+  const drops=()=>document.querySelectorAll('.zk-drop');
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    drops().forEach(drop=>{if(drop.matches(':hover, :focus-within'))drop.classList.add('is-dismissed');});
+  });
+  drops().forEach(drop=>{
+    const reset=()=>drop.classList.remove('is-dismissed');
+    drop.addEventListener('mouseleave',reset);
+    drop.addEventListener('focusout',()=>setTimeout(()=>{if(!drop.matches(':focus-within'))reset();},0));
+  });
+})();
+
+// Contact modal (all pages, whichever script opens it): load the CAPTCHA image, move focus into the dialog and keep Tab inside it.
+(function(){
+  const modal=document.querySelector('[data-zoho-modal]');
+  if(!modal)return;
+  const isOpen=()=>modal.getAttribute('aria-hidden')==='false';
+  const loadCaptcha=()=>{const captcha=modal.querySelector('[data-src]');if(captcha&&!captcha.getAttribute('src'))captcha.src=captcha.dataset.src||'';};
+  const focusFirstField=()=>{
+    const field=modal.querySelector('#Company');
+    if(!field)return;
+    field.focus({preventScroll:true});
+    // The modal fades in with a visibility transition, so focus can only land one frame later.
+    if(document.activeElement!==field)setTimeout(()=>{if(isOpen()&&!modal.contains(document.activeElement))field.focus({preventScroll:true});},60);
+  };
+  const sync=()=>{if(!isOpen())return;loadCaptcha();if(!modal.contains(document.activeElement))focusFirstField();};
+  new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['aria-hidden']});
+  sync();
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Tab'||!isOpen())return;
+    const focusable=[...modal.querySelectorAll('button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select:not([disabled]),textarea:not([disabled]),a[href]')].filter(element=>element.offsetParent!==null);
+    if(!focusable.length)return;
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(!modal.contains(document.activeElement)){event.preventDefault();first.focus();}
+    else if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  });
+})();

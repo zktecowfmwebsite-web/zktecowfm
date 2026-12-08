@@ -337,3 +337,4 @@ section:not(.hero):not(.cta-section){padding-top:64px!important;padding-bottom:6
 /* Preserve a readable featured-model badge on phones. */
 @media(max-width:640px){.model-card .badge{font-size:12px;line-height:1.2;padding:7px 10px}}
 .cta-section .hero-actions{justify-content:center!important}.cta-section .hero-actions .btn.secondary{display:none!important}
+.hero-grid .ultima-hero-tagline{font-size:20px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#151842!important}

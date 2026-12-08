@@ -45,7 +45,7 @@ import ZohoLeadForm from '../components/ZohoLeadForm.astro';
   const renderInsights = () => {
     const matchingCards = insightCards.filter((card) => (activeInsightFilter === 'all' || card.dataset.cat === activeInsightFilter) && card.textContent.toLowerCase().includes(insightSearchTerm));
     insightCards.forEach((card) => { card.style.display = matchingCards.indexOf(card) > -1 && matchingCards.indexOf(card) < visibleInsightCount ? 'flex' : 'none'; });
-    insightResults.textContent = `${matchingCards.length} insight${matchingCards.length === 1 ? '' : 's'} found`;
+    insightResults.textContent = matchingCards.length ? `${matchingCards.length} insight${matchingCards.length === 1 ? '' : 's'} found` : 'No insights found. Try another search term or topic.';
     loadMoreWrap.hidden = matchingCards.length <= visibleInsightCount;
   };
   document.querySelectorAll('.filter').forEach((button) => button.addEventListener('click', () => {
