@@ -334,7 +334,7 @@
     if(!document.getElementById('zk-standard-footer-style')){
       const style=document.createElement('style');
       style.id='zk-standard-footer-style';
-      style.textContent='.zk-global-footer .zk-footer-col h4{margin-bottom:18px}.zk-global-footer .zk-footer-col a,.zk-global-footer .zk-footer-col .zk-link-disabled{margin-block:12px}';
+      style.textContent='.zk-global-footer .zk-footer-col h4,.zk-global-footer .zk-footer-col h3{margin-bottom:18px}.zk-global-footer .zk-footer-col a,.zk-global-footer .zk-footer-col .zk-link-disabled{margin-block:12px}';
       document.head.append(style);
     }
     footer.dataset.standardizedFooter='true';
@@ -342,10 +342,10 @@
       <div class="zk-footer-shell">
         <div class="zk-footer-grid">
           <div class="zk-footer-brand"><img alt="ZKTeco WFM" class="zk-footer-logo" src="/assets/ZKTecowfm-white-green@4x.png" width="180"><p>The Workforce Data Collection Company.<br>Every Punch Matters.</p></div>
-          <div class="zk-footer-col"><h4>Solutions</h4><a href="/workday">Workday Solution</a><a href="/software-partners">Software Partners</a><a href="/use-cases">Use Cases</a><a href="/customer-stories">Customer Stories</a></div>
-          <div class="zk-footer-col"><h4>Products</h4><a href="/ultima-series">Ultima Series</a><a href="/timetrack">TimeTrack</a><a href="/cirrusconnect">CirrusConnect</a><a href="/workday#cirrusdcs">CirrusDCS</a></div>
-          <div class="zk-footer-col"><h4>Resources</h4><a href="/resource-hub">Resource Hub</a><a href="/product-collaterals">Product Collateral</a><a href="/thought-leadership">Thought Leadership</a><a href="/legal-privacy">Legal &amp; Privacy</a><a href="/security-trust">Security &amp; Trust</a></div>
-          <div class="zk-footer-col"><h4>Company</h4><a href="/why-zkteco-wfm">Why ZKTeco WFM</a><a href="/contact">Contact</a><a href="https://zktecowfm.com/careers/">Careers</a><a href="/events">Events</a><a href="/support">Support</a></div>
+          <div class="zk-footer-col"><h3>Solutions</h3><a href="/workday">Workday Solution</a><a href="/software-partners">Software Partners</a><a href="/use-cases">Use Cases</a><a href="/customer-stories">Customer Stories</a></div>
+          <div class="zk-footer-col"><h3>Products</h3><a href="/ultima-series">Ultima Series</a><a href="/timetrack">TimeTrack</a><a href="/cirrusconnect">CirrusConnect</a><a href="/workday#cirrusdcs">CirrusDCS</a></div>
+          <div class="zk-footer-col"><h3>Resources</h3><a href="/resource-hub">Resource Hub</a><a href="/product-collaterals">Product Collateral</a><a href="/thought-leadership">Thought Leadership</a><a href="/legal-privacy">Legal &amp; Privacy</a><a href="/security-trust">Security &amp; Trust</a></div>
+          <div class="zk-footer-col"><h3>Company</h3><a href="/why-zkteco-wfm">Why ZKTeco WFM</a><a href="/contact">Contact</a><a href="https://zktecowfm.com/careers/">Careers</a><a href="/events">Events</a><a href="/support">Support</a></div>
         </div>
         <div class="zk-footer-bottom"><span>© 2026 ZKTeco WFM. All rights reserved.</span><div class="zk-footer-legal"><a href="/privacy">Privacy &amp; GDPR</a><a href="/cookie-policy">Cookies</a><button type="button" data-cookie-settings>Cookie Preferences</button><a href="/terms">Terms</a><a href="/accessibility">Accessibility</a><a href="/educational-disclaimer">Educational Disclaimer</a></div></div>
       </div>`;
@@ -378,9 +378,14 @@
   const focusFirstField=()=>{
     const field=modal.querySelector('#Company');
     if(!field)return;
-    field.focus({preventScroll:true});
-    // The modal fades in with a visibility transition, so focus can only land one frame later.
-    if(document.activeElement!==field)setTimeout(()=>{if(isOpen()&&!modal.contains(document.activeElement))field.focus({preventScroll:true});},60);
+    const started=performance.now();
+    // The modal fades in with a visibility transition (about 200 ms); a hidden field cannot take focus, so retry every frame until it can.
+    const attempt=()=>{
+      if(!isOpen()||modal.contains(document.activeElement))return;
+      field.focus({preventScroll:true});
+      if(document.activeElement!==field&&performance.now()-started<1000)requestAnimationFrame(attempt);
+    };
+    attempt();
   };
   const sync=()=>{if(!isOpen())return;loadCaptcha();if(!modal.contains(document.activeElement))focusFirstField();};
   new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['aria-hidden']});
@@ -393,5 +398,18 @@
     if(!modal.contains(document.activeElement)){event.preventDefault();first.focus();}
     else if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  });
+})();
+
+// Privacy Preferences dialog: Escape closes it and focus returns to the control that opened it.
+(function(){
+  let opener=null;
+  document.addEventListener('click',event=>{const trigger=event.target.closest('.zk-consent-manage,[data-cookie-settings]');if(trigger)opener=trigger;},true);
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const dialog=document.querySelector('.zk-consent-modal.show');
+    if(!dialog)return;
+    dialog.querySelector('.zk-close')?.click();
+    if(opener&&document.contains(opener)&&opener.offsetParent!==null)opener.focus();
   });
 })();

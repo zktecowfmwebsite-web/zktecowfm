@@ -3,8 +3,7 @@
 .insight-page .article-body p{line-height:1.62}
 .insight-page .article-body h2{font-size:28px!important;line-height:1.18!important;letter-spacing:-.018em!important;color:#201f62!important;margin:32px 0 10px!important}
 .insight-page .article-body h3{font-size:19px!important;line-height:1.25!important;color:#201f62!important}
-.insight-page .article-body .lead{font-size:19px!important;line-height:1.58!important}
-.insight-page .side-box h4{font-size:16px!important}.insight-page .side-box a{font-size:14px!important}.insight-page .side-note{font-size:13px!important}
+.insight-page .article-body .lead{font-size:19px!important;line-height:1.58!important}.insight-page .side-box h4,.insight-page .side-box h3{font-size:16px!important}.insight-page .side-box a{font-size:14px!important}.insight-page .side-note{font-size:13px!important}
 /* Any dark editorial module must carry light typography. */
 .insight-page .questions,.insight-page .tl-overlook,.insight-page .risk-section,.insight-page .operating-scenario,.insight-page .decision-quote,.insight-page .article-cta,.insight-page .dark-panel,.insight-page .deep-dive-dark{color:#fff!important}
 .insight-page .questions h2,.insight-page .questions h3,.insight-page .questions p,.insight-page .questions li,

@@ -221,7 +221,7 @@ body>main>section:first-child .company-hero-grid>:first-child,body>main>section:
   html body main h1{font-size:clamp(2.18rem,8.4vw,2.55rem)!important;line-height:1.08!important;letter-spacing:-.03em!important;text-wrap:balance}
   html body main h2{font-size:clamp(1.72rem,6.9vw,2.05rem)!important;line-height:1.12!important;letter-spacing:-.02em!important;text-wrap:balance}
   html body main h3{font-size:clamp(1.38rem,5.8vw,1.65rem)!important;line-height:1.15!important;letter-spacing:-.01em!important;text-wrap:balance}
-  html body main h4,html body main h5,html body main h6{font-size:1.12rem!important;line-height:1.2!important;text-wrap:balance}
+  html body main h4,html body main .side-box h3,html body main h5,html body main h6{font-size:1.12rem!important;line-height:1.2!important;text-wrap:balance}
   html body main :is(.zk-title,.section-title,.section-heading){font-size:96%!important;line-height:1.15!important;text-wrap:balance}
   /* Consistent, compact section titles and introductions across all mobile pages. */
   html body main section [class]:is([class*="head"],[class*="intro"],[class*="title"],[class*="section"],[class*="cta"]) h2{font-size:32px!important;line-height:1.08!important;letter-spacing:-.04em!important;text-wrap:balance}

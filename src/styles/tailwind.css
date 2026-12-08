@@ -2,17 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---- WCAG 2.1 AA colour-contrast corrections (DEF-015) ----
-   The brand green (#78bd43) and a few greys fall below 4.5:1 when used as small text on light backgrounds,
-   and white text on the green buttons is 2.3:1. Only those text colours are darkened; the layout, copy,
-   backgrounds and every dark-background variant stay exactly as designed. */
-:root { --zk-green-text: #3f7a1a; --zk-grey-text: #5f6b7e; --zk-on-green: #11153e; }
-html body :is(.zk-eyebrow,.zk-tag,.eyebrow,.model-kicker,.cap-label,.sp85-path-kicker,.ev-type,.sp85-eyebrow,.section-label,.segment-kicker,.tt-eyebrow,.program-tag,.sp85-standard-types,.ev-eyebrow,.zk-file-badge,.zk-brand-casing,.zk-company-name,.zk-cirrusdcs-name,.flex-card .label,.cc-pillar .num,.implementation-footer strong):not(footer *,.workday-segment *,.sp85-path-bottom *,.ev-market:not(.partner) *,.program-card:first-child *,.zk-btn *,.zk-download-row *,.zk-consent-banner *,.cc-pillar.center *,.cc-node.core *,.cc-section.navy *,.flex-card.dark *) { color: var(--zk-green-text) !important; }
-html body :is(.zk-download-row small,.zk-download-row .zk-cirrusconnect-name,.zk-download-row .zk-cirrusdcs-name,.zk-library-help,.contact-fine,.ev-market.partner p,.gallery-head>div>p,.zk-disabled-domain) { color: var(--zk-grey-text) !important; }
-html body :is(.zk-consent-accept,.zk-section .zk-actions .zk-btn.primary,.zk-section .zk-actions .zk-btn.primary .zk-company-name) { color: var(--zk-on-green) !important; }
-html body .zk-download-row .zk-file-badge { color: var(--zk-green-text) !important; }
-/* Article heading inside the dark "What most buyers overlook" panel was dark-on-dark (1.2:1); the panel already styles it white. */
-html body.insight-page .article-body .overlooked h2 { color: #fff !important; }
-
 /* Escape-dismissed navigation dropdown (see assets/privacy.js) */
 html body .zk-drop.is-dismissed .zk-drop-menu { opacity: 0 !important; visibility: hidden !important; transform: none; }
+
+/* The insight sidebar and footer column titles are h3 (sequential heading order) but keep the typography they had as h4. */
+html body .side-box h3 { line-height: 1.22 !important; letter-spacing: normal !important; }
+@media (min-width: 761px) { html body:not(.insight-page) .side-box h3 { line-height: normal !important; font-size: 16px !important; } }
+@media (min-width: 761px) { html body.supply-chain-editorial .side-box h3 { line-height: normal !important; font-size: 16px !important; } }
