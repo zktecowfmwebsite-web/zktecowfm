@@ -17,3 +17,9 @@ html body .zoho-modal__close::after { content: ""; position: absolute; top: 50%;
 html body .zoho-modal__close::before { transform: translate(-50%, -50%) rotate(45deg); }
 html body .zoho-modal__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
 html body .zoho-modal__close:hover { background: #fff1f1 !important; }
+
+/* Search bars (Product Collaterals, Thought Leadership): no outline on the text field while typing;
+   the search box border turns green instead so keyboard focus stays visible. */
+html body #resource-search, html body #resource-search:focus, html body #resource-search.zk-visible-focus:focus-visible,
+html body .insight-search input, html body .insight-search input:focus, html body .insight-search input.zk-visible-focus:focus-visible { outline: none !important; box-shadow: none !important; }
+html body .zk-library-search:focus-within, html body .insight-search:focus-within { border-color: #79be3f !important; }
