@@ -9,3 +9,11 @@ html body .zk-drop.is-dismissed .zk-drop-menu { opacity: 0 !important; visibilit
 html body .side-box h3 { line-height: 1.22 !important; letter-spacing: normal !important; }
 @media (min-width: 761px) { html body:not(.insight-page) .side-box h3 { line-height: normal !important; font-size: 16px !important; } }
 @media (min-width: 761px) { html body.supply-chain-editorial .side-box h3 { line-height: normal !important; font-size: 16px !important; } }
+
+/* Zoho form close button: white square with a red border and a thin red "x" (all pages). */
+html body .zoho-modal__close { top: 12px !important; right: 12px !important; width: 38px !important; height: 38px !important; padding: 0 !important; border: 2px solid #e3343a !important; border-radius: 4px !important; background: #fff !important; color: transparent !important; font-size: 0 !important; line-height: 0 !important; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, .18) !important; }
+html body .zoho-modal__close::before,
+html body .zoho-modal__close::after { content: ""; position: absolute; top: 50%; left: 50%; width: 20px; height: 2px; border-radius: 1px; background: #e3343a; }
+html body .zoho-modal__close::before { transform: translate(-50%, -50%) rotate(45deg); }
+html body .zoho-modal__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+html body .zoho-modal__close:hover { background: #fff1f1 !important; }

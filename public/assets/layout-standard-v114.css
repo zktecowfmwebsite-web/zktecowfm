@@ -275,3 +275,8 @@ body>main>section:first-child .company-hero-grid>:first-child,body>main>section:
   html body .cirrusdcs-section .visual-card{padding:14px!important;min-width:0!important}
   html body .cirrusdcs-section .workday-integration-image{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
 }
+
+/* Insight sidebars: keep the right-hand column sticky below the fixed site header on every insight page.
+   overflow-x:clip (instead of hidden) stops the page root becoming a scroll container, which disabled sticky. */
+html:has(body.insight-page),html body.insight-page{overflow-x:hidden;overflow-x:clip}
+@media(min-width:901px){html body main.content-wrap>aside.side{position:sticky!important;top:120px!important;align-self:start!important}}
