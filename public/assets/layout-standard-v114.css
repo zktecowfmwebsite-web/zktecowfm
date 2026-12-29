@@ -280,3 +280,9 @@ body>main>section:first-child .company-hero-grid>:first-child,body>main>section:
    overflow-x:clip (instead of hidden) stops the page root becoming a scroll container, which disabled sticky. */
 html:has(body.insight-page),html body.insight-page{overflow-x:hidden;overflow-x:clip}
 @media(min-width:901px){html body main.content-wrap>aside.side{position:sticky!important;top:120px!important;align-self:start!important}}
+
+/* Insight (thought leadership) articles: same content width as the home page, with the article column filling
+   the space beside the sidebar. */
+html body main.content-wrap{box-sizing:border-box!important;width:min(var(--zk-global-content-max),calc(100% - (var(--zk-global-gutter)*2)))!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important}
+html body main.content-wrap>.article-body{max-width:none!important}
+@media(min-width:981px){html body main.content-wrap{grid-template-columns:minmax(0,1fr) 300px!important;gap:48px!important}}
